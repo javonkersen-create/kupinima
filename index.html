@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kupinima - Spoonful of Perfection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #333333;
+            --light-gray: #4d4d4d;
+            --white: #ffffff;
+            --off-white: #f8f8f8;
+            --silver: #c0c0c0;
+            --charcoal: #222222;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--medium-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo dengan sendok */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-spoon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--white);
+            border: 2px solid var(--black);
+            border-radius: 0 50% 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 2rem;
+            transform: rotate(-45deg);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-spoon img {
+            width: 40px;
+        }
+
+        .logo-spoon i {
+            transform: rotate(45deg);
+        }
+
+        .logo:hover .logo-spoon {
+            transform: rotate(-25deg);
+        }
+
+        .logo-text {
+            color: var(--black);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .logo-text p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--light-gray);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--black);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after, .nav-links a.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section dengan sendok besar */
+        .hero {
+            height: 100vh;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            color: var(--black);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-bg-spoon {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .giant-spoon {
+            font-size: 35rem;
+            color: rgba(0, 0, 0, 0.03);
+            transform: rotate(15deg);
+        }
+
+        .spoon-pattern {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(0, 0, 0, 0.02) 0px,
+                    rgba(0, 0, 0, 0.02) 1px,
+                    transparent 1px,
+                    transparent 20px
+                );
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            color: var(--black);
+            line-height: 1.1;
+            position: relative;
+        }
+
+        .hero h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--black);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            color: var(--light-gray);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+            border: 2px solid var(--black);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--black);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--black);
+            border: 2px solid var(--black);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        /* About Section dengan sendok */
+        .about {
+            background-color: var(--off-white);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            color: var(--black);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2:before, .section-title h2:after {
+            content: '🥄';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            opacity: 0.5;
+        }
+
+        .section-title h2:before {
+            right: calc(100% + 15px);
+        }
+
+        .section-title h2:after {
+            left: calc(100% + 15px);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--light-gray);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .spoon-frame {
+            position: relative;
+            padding: 20px;
+        }
+
+        .spoon-frame:before {
+            content: '🥄';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 3rem;
+            opacity: 0.2;
+            transform: rotate(-30deg);
+        }
+
+        .spoon-frame:after {
+            content: '🥄';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            font-size: 3rem;
+            opacity: 0.2;
+            transform: rotate(20deg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.3rem;
+            color: var(--black);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .about-text h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--black);
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-gray);
+        }
+
+        .spoon-quote {
+            background-color: var(--white);
+            padding: 25px;
+            border-left: 4px solid var(--black);
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .spoon-quote i {
+            font-size: 2rem;
+            color: var(--black);
+            opacity: 0.3;
+        }
+
+        /* Philosophy Section dengan sendok */
+        .philosophy {
+            background-color: var(--white);
+            position: relative;
+        }
+
+        .spoon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .spoon-card {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .spoon-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .spoon-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            background-color: var(--white);
+            border: 2px solid var(--black);
+            border-radius: 0 50% 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 3rem;
+            transform: rotate(-45deg);
+            transition: transform 0.3s;
+        }
+
+        .spoon-card:hover .spoon-icon {
+            transform: rotate(-25deg);
+        }
+
+        .spoon-icon i {
+            transform: rotate(45deg);
+        }
+
+        .spoon-card h3 {
+            font-size: 1.8rem;
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+
+        .spoon-card p {
+            color: var(--light-gray);
+            line-height: 1.7;
+        }
+
+        /* Menu Section dengan sendok */
+        .menu {
+            background-color: var(--off-white);
+            position: relative;
+        }
+
+        .menu-spoon-divider {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .menu-spoon-divider i {
+            font-size: 2rem;
+            color: var(--black);
+            opacity: 0.2;
+        }
+
+        .menu-spoon-divider i:nth-child(even) {
+            transform: rotate(180deg);
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background-color: transparent;
+            color: var(--black);
+            border: 1px solid var(--black);
+            padding: 12px 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 0;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-color: var(--black);
+        }
+
+        .menu-spoon-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background-color: var(--black);
+            color: var(--white);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .menu-item-icon {
+            font-size: 2rem;
+            color: var(--black);
+            opacity: 0.3;
+            transform: rotate(45deg);
+        }
+
+        .menu-item-content {
+            flex: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--black);
+        }
+
+        .menu-item-price {
+            color: var(--black);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .menu-item-desc {
+            color: var(--light-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Spoon Gallery */
+        .spoon-gallery {
+            background-color: var(--white);
+            position: relative;
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.5s;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .gallery-spoon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            border-radius: 0 50% 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 1.5rem;
+            transform: rotate(-45deg);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-spoon {
+            opacity: 1;
+        }
+
+        .gallery-spoon i {
+            transform: rotate(45deg);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3:after {
+            content: '🥄';
+            position: absolute;
+            bottom: -5px;
+            right: -30px;
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            color: var(--white);
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0 50% 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            transform: rotate(-45deg);
+        }
+
+        .social-icons a i {
+            transform: rotate(45deg);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: rotate(0deg);
+        }
+
+        .opening-hours {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+        }
+
+        .opening-hours p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .opening-hours p span {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright i {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .spoon-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .giant-spoon {
+                font-size: 25rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2:before, .section-title h2:after {
+                display: none;
+            }
+            
+            .spoon-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .giant-spoon {
+                font-size: 20rem;
+                opacity: 0.05;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-bg-spoon {
+                opacity: 0.1;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-spoon">
+                    <img src="logo.jpg" alt="">
+                </div>
+                <div class="logo-text">
+                    <h1>Kupinima</h1>
+                    <p>Spoonful of Perfection</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#philosophy">Philosophy</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg-spoon">
+            <div class="giant-spoon">
+                <i class="fas fa-spoon"></i>
+            </div>
+            <div class="spoon-pattern"></div>
+        </div>
+        <div class="container hero-content">
+            <h2>Spoonful of Perfection</h2>
+            <p>At Kupinima, every spoonful tells a story. We believe that the simplest utensil carries the most profound experiences. Join us on a journey of taste, texture, and tradition.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">Discover Our Menu</a>
+                <a href="#philosophy" class="btn btn-secondary">Our Philosophy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Kupinima</h2>
+                <p>Where the humble spoon becomes an instrument of culinary artistry.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="spoon-frame">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kupinima Cafe">
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h3>The Spoon's Tale</h3>
+                    <p>Kupinima was born from a simple observation—that the spoon, often overlooked, is perhaps the most intimate tool in dining. It cradles, it carries, it delivers. Every spoonful is a promise of flavor, a moment of satisfaction.</p>
+                    <p>Our name, Kupinima, is a celebration of this humble utensil. We've built our entire experience around the ritual of the spoon—from our carefully crafted soups and broths to our spoon-friendly desserts that invite you to slow down and savor each bite.</p>
+                    
+                    <div class="spoon-quote">
+                        <i class="fas fa-spoon"></i>
+                        <p>"The spoon is not just a utensil—it's a vessel of comfort, culture, and connection. At Kupinima, we honor this everyday object that makes every meal more intimate."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>The Kupinima Philosophy</h2>
+                <p>Three principles that guide every spoonful we serve.</p>
+            </div>
+            
+            <div class="spoon-grid">
+                <div class="spoon-card">
+                    <div class="spoon-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Craft</h3>
+                    <p>Every spoonful is carefully crafted with attention to texture, temperature, and taste. We believe that even the simplest dish deserves the highest level of craftsmanship.</p>
+                </div>
+                
+                <div class="spoon-card">
+                    <div class="spoon-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Purity</h3>
+                    <p>We source the finest ingredients and prepare them in ways that honor their natural flavors. Clean, honest food that tastes exactly as it should.</p>
+                </div>
+                
+                <div class="spoon-card">
+                    <div class="spoon-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Ritual</h3>
+                    <p>We celebrate the ritual of dining—the unhurried moments, the shared meals, the quiet satisfaction of a perfectly balanced spoonful.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Spoon-Ready Menu</h2>
+                <p>Specially crafted dishes that are best enjoyed one spoonful at a time.</p>
+            </div>
+            
+            <div class="menu-spoon-divider">
+                <i class="fas fa-spoon"></i>
+                <i class="fas fa-spoon"></i>
+                <i class="fas fa-spoon"></i>
+                <i class="fas fa-spoon"></i>
+                <i class="fas fa-spoon"></i>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="soup">Soups</button>
+                <button class="category-btn" data-category="bowl">Bowls</button>
+                <button class="category-btn" data-category="dessert">Desserts</button>
+                <button class="category-btn" data-category="beverage">Beverages</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Soups -->
+                <div class="menu-item" data-category="soup">
+                    <div class="menu-spoon-badge">Spoon Signature</div>
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Black Garlic Mushroom Soup</div>
+                            <div class="menu-item-price">$12</div>
+                        </div>
+                        <p class="menu-item-desc">Creamy wild mushroom soup with fermented black garlic, truffle oil, and a swirl of crème fraîche.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="soup">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Classic Tomato Bisque</div>
+                            <div class="menu-item-price">$10</div>
+                        </div>
+                        <p class="menu-item-desc">Slow-roasted tomato soup with basil, finished with a drizzle of extra virgin olive oil.</p>
+                    </div>
+                </div>
+                
+                <!-- Bowls -->
+                <div class="menu-item" data-category="bowl">
+                    <div class="menu-spoon-badge">Spoon Signature</div>
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Signature Congee</div>
+                            <div class="menu-item-price">$14</div>
+                        </div>
+                        <p class="menu-item-desc">Silken rice porridge with century egg, preserved vegetables, crispy shallots, and sesame oil.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="bowl">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Kupinima Grain Bowl</div>
+                            <div class="menu-item-price">$16</div>
+                        </div>
+                        <p class="menu-item-desc">Quinoa, farro, roasted vegetables, poached egg, and tahini yogurt sauce.</p>
+                    </div>
+                </div>
+                
+                <!-- Desserts -->
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-spoon-badge">Spoon Signature</div>
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Black Sesame Panna Cotta</div>
+                            <div class="menu-item-price">$11</div>
+                        </div>
+                        <p class="menu-item-desc">Silky panna cotta with black sesame paste, honeycomb, and blackberry compote.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="dessert">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Matcha Tiramisu</div>
+                            <div class="menu-item-price">$12</div>
+                        </div>
+                        <p class="menu-item-desc">Layers of matcha-soaked ladyfingers, mascarpone cream, and matcha powder.</p>
+                    </div>
+                </div>
+                
+                <!-- Beverages -->
+                <div class="menu-item" data-category="beverage">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Spoon Latte</div>
+                            <div class="menu-item-price">$6</div>
+                        </div>
+                        <p class="menu-item-desc">Espresso with steamed milk and a dollop of honey, served with a chocolate-dipped spoon.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="beverage">
+                    <div class="menu-item-icon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div class="menu-item-name">Iced Matcha Affogato</div>
+                            <div class="menu-item-price">$8</div>
+                        </div>
+                        <p class="menu-item-desc">Matcha poured over vanilla gelato, served with a long spoon for the perfect bite.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spoon Gallery -->
+    <section id="gallery" class="spoon-gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Spoon Moments</h2>
+                <p>Capturing the beauty of the everyday spoon.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Soup with spoon">
+                    <div class="gallery-spoon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Coffee with spoon">
+                    <div class="gallery-spoon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1556909211-36987daf7b4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dessert with spoon">
+                    <div class="gallery-spoon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bowl with spoon">
+                    <div class="gallery-spoon">
+                        <i class="fas fa-spoon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kupinima</h3>
+                    <p>A celebration of the spoon—the most intimate utensil in dining. Every spoonful is crafted with care, served with purpose, and meant to be savored.</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Location:</strong></p>
+                            <p>123 Spoon Street<br>Downtown District</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p><strong>Reservations:</strong></p>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <div class="opening-hours">
+                        <p>Monday - Friday <span>8:00 AM - 9:00 PM</span></p>
+                        <p>Saturday <span>9:00 AM - 10:00 PM</span></p>
+                        <p>Sunday <span>9:00 AM - 8:00 PM</span></p>
+                        <p style="margin-top: 20px; font-style: italic;">*Spoon-friendly menu available all day</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>The Spoon's Promise</h3>
+                    <p>"In a world of forks and knives, the spoon remains the most gentle. It doesn't pierce or cut—it cradles, it carries, it comforts. At Kupinima, we honor this quiet elegance with every dish we serve."</p>
+                    <p style="margin-top: 20px; font-weight: 500;">— The Kupinima Team</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Kupinima. All rights reserved.</p>
+                <i class="fas fa-spoon"></i>
+                <p>Spoonful of Perfection</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a, .btn');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Update active nav link
+                        if (this.parentElement && this.parentElement.classList.contains('nav-links')) {
+                            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        
+                        // Scroll ke section yang dituju
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Menu category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide menu items based on category
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Highlight nav link berdasarkan posisi scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
